@@ -177,3 +177,7 @@ body.dark .mt-switch::after{content:'>_';left:24px;background:#0E2A1B;border-col
 }
 /* while the snapshot dissolve runs, the underlying swap must be instant */
 html.vt *,html.vt *::before,html.vt *::after,html.vt body{transition:none!important}
+
+/* Flowsite ARR chart — neon glow on my period */
+body.dark .arr-bar.mine{filter:drop-shadow(0 0 5px rgba(92,255,154,0.45))}
+body.dark :is(.arr-note,.arr-x span.mine){text-shadow:0 0 10px rgba(92,255,154,0.45)}
