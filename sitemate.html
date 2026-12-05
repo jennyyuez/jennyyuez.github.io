@@ -178,6 +178,24 @@
   .fb-input{border:1px solid var(--soil-300);border-radius:6px;height:22px;width:100%;position:relative}
   .fb-input::after{content:'';position:absolute;left:7px;top:7px;width:40%;height:7px;border-radius:3px;background:var(--soil-100)}
 
+  /* Flowsite ARR chart — inline SVG so it follows the light/neon theme */
+  .arr-frame{padding:28px 28px 20px}
+  .arr-head{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:20px}
+  .arr-key{font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);display:flex;align-items:center;gap:8px}
+  .arr-key::before{content:'';width:10px;height:10px;border-radius:2px;background:var(--soil-300)}
+  .arr-key.mine::before{background:var(--canopy-500)}
+  .arr-plot{position:relative;padding-top:28px}
+  .arr-plot svg{display:block;width:100%;height:auto;overflow:visible}
+  .arr-grid{stroke:var(--soil-200);stroke-width:1.5}
+  .arr-axis{stroke:var(--soil-300);stroke-width:2}
+  .arr-bar{fill:var(--soil-300)}
+  .arr-bar.mine{fill:var(--canopy-500)}
+  .arr-bracket{fill:none;stroke:var(--canopy-500);stroke-width:2}
+  .arr-note{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--canopy-500);margin-top:-8px}
+  .arr-x{position:relative;height:28px;margin-top:10px}
+  .arr-x span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-tertiary);white-space:nowrap}
+  .arr-x span.mine{color:var(--canopy-500);font-weight:500}
+
   /* video embed */
   .today-grid{display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
   .video-frame{position:relative;border:1px solid var(--soil-200);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-subtle);box-shadow:var(--shadow-md);aspect-ratio:4/5}
@@ -224,6 +242,8 @@
     .fb-ds{grid-template-columns:1fr 1fr;padding:20px}
     .fb-phones{padding:20px}
     .fb-phone:nth-child(2){transform:none}
+    .arr-frame{padding:20px 16px 14px}
+    .arr-note{left:auto!important;right:0;transform:translateY(-100%)}
     .feature-body{padding:24px}
     .feature-header{padding:20px 24px}
     .reflections-section{padding:60px 20px}
@@ -479,6 +499,57 @@
         <div class="outcome-box">
           <div class="outcome-icon">&#x2197;</div>
           <div><div class="outcome-label">Outcome</div><div class="outcome-text">I shipped the first three releases of the roadmap before handing the feature over &mdash; site managers went from chasing people on WhatsApp to a full, searchable audit trail inside the same tool they already used for their documentation.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <p class="section-eyebrow">Feature story 03</p>
+    <h2 class="section-heading">Flowsite &mdash; getting data <em>out</em> of the field</h2>
+    <div class="feature-block">
+      <div class="feature-header">
+        <div class="feature-num">03</div>
+        <div>
+          <span class="feature-tag">Integrations &middot; Discovery &middot; Roadmap</span>
+          <div class="feature-title">Growing a freshly rebuilt integration layer into a revenue line</div>
+        </div>
+      </div>
+      <div class="feature-body">
+        <p class="feature-text">Dashpivot captures what happens on site. Flowsite moves that data to where the business runs &mdash; Xero, QuickBooks, Power BI, SharePoint and the Power Platform. No code, no developers: customer admins set up flows themselves.</p>
+        <p class="feature-text">Take timesheets. A crew fills one in on site in Dashpivot. A flow maps the timesheet&rsquo;s table fields to Xero, and Xero updates on its own &mdash; nobody re-types hours into payroll.</p>
+        <p class="feature-text">I took over design in January 2025, a month after Flows v2 launched. The foundation was there. My job was to grow it.</p>
+        <div class="feature-sub">The problem</div>
+        <p class="feature-text">Customers kept asking for the same thing: get my Dashpivot data into my other systems. But every request meant a different system, a different format, a different folder structure. We couldn&rsquo;t build it all at once.</p>
+        <div class="feature-sub">My approach</div>
+        <p class="feature-text">I owned discovery, design and specs for the roadmap, and set priority based on customer feedback. Three themes came out of it:</p>
+        <ul class="feature-list">
+          <li>Meet customers in Microsoft &mdash; enterprise customers live in SharePoint and the Power Platform. Routing forms into SharePoint folders in 2025 grew into SharePoint and Dataverse list syncing in 2026</li>
+          <li>Make flows trustworthy &mdash; flow status and flow validation give admins confidence their data landed where it should</li>
+          <li>Open new sources &mdash; the Power Platform, Gearbelt and Dashpivot Actions (the same Actions from story 02) became sources Flowsite could send onward</li>
+        </ul>
+        <p class="feature-text">Alongside this, I supported the Open API stream &mdash; endpoints for apps, forms, users and lists.</p>
+        <!-- Flowsite ARR chart: bar heights are relative (no $ axis), traced from the public ARR chart.
+             Label positions (left %) are tied to the 39-month range; update them if months are added. -->
+        <figure class="shot">
+          <div class="shot-frame arr-frame">
+            <div class="arr-head">
+              <span class="arr-key mine">Jan 2025 &ndash; Jan 2026 &middot; my time on Flowsite</span>
+              <span class="arr-key">Before &amp; after</span>
+            </div>
+            <div class="arr-plot" role="img" aria-label="Flowsite annual recurring revenue by month, January 2023 to March 2026. ARR grew roughly 2.6 times between January 2025 and January 2026, the period I led design.">
+              <svg viewBox="0 0 1600 560" aria-hidden="true"><line class="arr-grid" x1="0" x2="1600" y1="471" y2="471"/><line class="arr-grid" x1="0" x2="1600" y1="382" y2="382"/><line class="arr-grid" x1="0" x2="1600" y1="293" y2="293"/><line class="arr-grid" x1="0" x2="1600" y1="204" y2="204"/><line class="arr-grid" x1="0" x2="1600" y1="116" y2="116"/><line class="arr-grid" x1="0" x2="1600" y1="27" y2="27"/><path class="arr-bar" d="M89.8,560V559.3Q89.8,558.6 90.6,558.6H114.6Q115.3,558.6 115.3,559.3V560Z"><title>Mar 2023</title></path><path class="arr-bar" d="M130.9,560V558.7Q130.9,557.3 132.2,557.3H155.0Q156.3,557.3 156.3,558.7V560Z"><title>Apr 2023</title></path><path class="arr-bar" d="M171.9,560V558.2Q171.9,556.4 173.7,556.4H195.6Q197.3,556.4 197.3,558.2V560Z"><title>May 2023</title></path><path class="arr-bar" d="M212.9,560V556.9Q212.9,553.8 216.0,553.8H235.2Q238.4,553.8 238.4,556.9V560Z"><title>Jun 2023</title></path><path class="arr-bar" d="M253.9,560V556.1Q253.9,552.3 257.8,552.3H275.5Q279.4,552.3 279.4,556.1V560Z"><title>Jul 2023</title></path><path class="arr-bar" d="M295.0,560V555.1Q295.0,550.2 299.9,550.2H315.5Q320.4,550.2 320.4,555.1V560Z"><title>Aug 2023</title></path><path class="arr-bar" d="M336.0,560V552.0Q336.0,546.0 342.0,546.0H355.4Q361.4,546.0 361.4,552.0V560Z"><title>Sep 2023</title></path><path class="arr-bar" d="M377.0,560V553.4Q377.0,547.4 383.0,547.4H396.5Q402.5,547.4 402.5,553.4V560Z"><title>Oct 2023</title></path><path class="arr-bar" d="M418.1,560V553.4Q418.1,547.4 424.1,547.4H437.5Q443.5,547.4 443.5,553.4V560Z"><title>Nov 2023</title></path><path class="arr-bar" d="M459.1,560V553.4Q459.1,547.4 465.1,547.4H478.5Q484.5,547.4 484.5,553.4V560Z"><title>Dec 2023</title></path><path class="arr-bar" d="M500.1,560V552.0Q500.1,546.0 506.1,546.0H519.5Q525.5,546.0 525.5,552.0V560Z"><title>Jan 2024</title></path><path class="arr-bar" d="M541.1,560V542.9Q541.1,536.9 547.1,536.9H560.6Q566.6,536.9 566.6,542.9V560Z"><title>Feb 2024</title></path><path class="arr-bar" d="M582.2,560V536.7Q582.2,530.7 588.2,530.7H601.6Q607.6,530.7 607.6,536.7V560Z"><title>Mar 2024</title></path><path class="arr-bar" d="M623.2,560V530.4Q623.2,524.4 629.2,524.4H642.6Q648.6,524.4 648.6,530.4V560Z"><title>Apr 2024</title></path><path class="arr-bar" d="M664.2,560V524.2Q664.2,518.2 670.2,518.2H683.6Q689.6,518.2 689.6,524.2V560Z"><title>May 2024</title></path><path class="arr-bar" d="M705.2,560V500.2Q705.2,494.2 711.2,494.2H724.7Q730.7,494.2 730.7,500.2V560Z"><title>Jun 2024</title></path><path class="arr-bar" d="M746.3,560V478.0Q746.3,472.0 752.3,472.0H765.7Q771.7,472.0 771.7,478.0V560Z"><title>Jul 2024</title></path><path class="arr-bar" d="M787.3,560V448.7Q787.3,442.7 793.3,442.7H806.7Q812.7,442.7 812.7,448.7V560Z"><title>Aug 2024</title></path><path class="arr-bar" d="M828.3,560V439.8Q828.3,433.8 834.3,433.8H847.7Q853.7,433.8 853.7,439.8V560Z"><title>Sep 2024</title></path><path class="arr-bar" d="M869.3,560V422.0Q869.3,416.0 875.3,416.0H888.8Q894.8,416.0 894.8,422.0V560Z"><title>Oct 2024</title></path><path class="arr-bar" d="M910.4,560V410.4Q910.4,404.4 916.4,404.4H929.8Q935.8,404.4 935.8,410.4V560Z"><title>Nov 2024</title></path><path class="arr-bar" d="M951.4,560V395.3Q951.4,389.3 957.4,389.3H970.8Q976.8,389.3 976.8,395.3V560Z"><title>Dec 2024</title></path><path class="arr-bar mine" d="M992.4,560V380.2Q992.4,374.2 998.4,374.2H1011.8Q1017.8,374.2 1017.8,380.2V560Z"><title>Jan 2025</title></path><path class="arr-bar mine" d="M1033.4,560V362.4Q1033.4,356.4 1039.4,356.4H1052.9Q1058.9,356.4 1058.9,362.4V560Z"><title>Feb 2025</title></path><path class="arr-bar mine" d="M1074.5,560V335.8Q1074.5,329.8 1080.5,329.8H1093.9Q1099.9,329.8 1099.9,335.8V560Z"><title>Mar 2025</title></path><path class="arr-bar mine" d="M1115.5,560V319.8Q1115.5,313.8 1121.5,313.8H1134.9Q1140.9,313.8 1140.9,319.8V560Z"><title>Apr 2025</title></path><path class="arr-bar mine" d="M1156.5,560V309.1Q1156.5,303.1 1162.5,303.1H1175.9Q1181.9,303.1 1181.9,309.1V560Z"><title>May 2025</title></path><path class="arr-bar mine" d="M1197.5,560V282.4Q1197.5,276.4 1203.5,276.4H1217.0Q1223.0,276.4 1223.0,282.4V560Z"><title>Jun 2025</title></path><path class="arr-bar mine" d="M1238.6,560V265.6Q1238.6,259.6 1244.6,259.6H1258.0Q1264.0,259.6 1264.0,265.6V560Z"><title>Jul 2025</title></path><path class="arr-bar mine" d="M1279.6,560V235.3Q1279.6,229.3 1285.6,229.3H1299.0Q1305.0,229.3 1305.0,235.3V560Z"><title>Aug 2025</title></path><path class="arr-bar mine" d="M1320.6,560V202.4Q1320.6,196.4 1326.6,196.4H1340.1Q1346.1,196.4 1346.1,202.4V560Z"><title>Sep 2025</title></path><path class="arr-bar mine" d="M1361.6,560V182.9Q1361.6,176.9 1367.6,176.9H1381.1Q1387.1,176.9 1387.1,182.9V560Z"><title>Oct 2025</title></path><path class="arr-bar mine" d="M1402.7,560V150.9Q1402.7,144.9 1408.7,144.9H1422.1Q1428.1,144.9 1428.1,150.9V560Z"><title>Nov 2025</title></path><path class="arr-bar mine" d="M1443.7,560V100.2Q1443.7,94.2 1449.7,94.2H1463.1Q1469.1,94.2 1469.1,100.2V560Z"><title>Dec 2025</title></path><path class="arr-bar mine" d="M1484.7,560V87.8Q1484.7,81.8 1490.7,81.8H1504.2Q1510.2,81.8 1510.2,87.8V560Z"><title>Jan 2026</title></path><path class="arr-bar" d="M1525.7,560V70.0Q1525.7,64.0 1531.7,64.0H1545.2Q1551.2,64.0 1551.2,70.0V560Z"><title>Feb 2026</title></path><path class="arr-bar" d="M1566.8,560V26.4Q1566.8,20.4 1572.8,20.4H1586.2Q1592.2,20.4 1592.2,26.4V560Z"><title>Mar 2026</title></path><line class="arr-axis" x1="0" x2="1600" y1="560" y2="560"/><path class="arr-bracket" d="M992.4,65.8V53.8H1510.2V65.8"/></svg>
+              <span class="arr-note" style="left:78.2%;top:calc(28px + (100% - 28px) * 0.096)">My 12 months &middot; ~2.6&times; ARR</span>
+            </div>
+            <div class="arr-x" aria-hidden="true">
+              <span style="left:0;transform:none">Jan 23</span><span style="left:32.1%">Jan 24</span><span class="mine" style="left:62.8%">Jan 25</span><span class="mine" style="left:93.6%">Jan 26</span>
+            </div>
+          </div>
+          <figcaption class="shot-caption">Flowsite ARR, 2023&ndash;2026. Highlighted: my 12 months leading design.</figcaption>
+        </figure>
+        <div class="outcome-box">
+          <div class="outcome-icon">&#x2197;</div>
+          <div><div class="outcome-label">Outcome</div><div class="outcome-text">Flowsite became Sitemate&rsquo;s second-biggest source of revenue, crossing $1M ARR after I handed over. Work I&rsquo;d designed and specced before moving to Foundations kept shipping through 2026 &mdash; SharePoint lists, Dataverse syncing and Sitemate&rsquo;s first MCP tools.</div></div>
         </div>
       </div>
     </div>
